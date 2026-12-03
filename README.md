@@ -11,7 +11,7 @@ checked against a finite-difference solver, with a 3D dashboard.
 | C: 3D Dashboard | TBD | TBD |
 | D: Geometry, Scaling & Integration | TBD | TBD |
 
-Team Lead: TBD (only the Team Lead merges into `main`)
+Team Lead: Aslina (only the Team Lead merges into `main`)
 
 ## Layout
 - `solver/` finite-difference heat solver (ground truth + benchmark)
