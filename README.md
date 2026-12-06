@@ -6,7 +6,7 @@ checked against a finite-difference solver, with a 3D dashboard.
 ## Team
 | Role | Member | Branch |
 |---|---|---|
-| A: Physics Core (PINN) | TBD | TBD |
+| A: Physics Core (PINN) | ASLINA ANJUM I|
 | B: Data & Evaluation | Hanish Musini | hanish |
 | C: 3D Dashboard | TBD | TBD |
 | D: Geometry, Scaling & Integration | TBD | TBD |
