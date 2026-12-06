@@ -29,5 +29,9 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+## Mock sensor data
+python -m data.generate_sensors   # writes data/raw/sensors.csv
+python -m data.plot_sensors       # writes docs/sensor_readings.png
+
 ## Workflow
 Work on your own branch, commit every day, open a PR to `main` for the Team Lead to merge.
