@@ -1,0 +1,41 @@
+# AeroTwin — Role A (Physics Core) Master Configuration (Weeks 1–4)
+project:
+  name: AeroTwin
+  role: Role A — Physics Core (PINN)
+  dimension: "2d"
+
+pde:
+  alpha: 0.018
+  length_x: 1
+  length_y: 1
+  length_z: 0.2
+  duration: 10
+  t_hot: 1250
+  t_cool: 420
+  t_init: 520
+  grid_size: 22
+  num_frames: 12
+  sensor_count: 18
+  noise_std: 6
+  seed: 42
+
+model:
+  in_dim: 3
+  hidden_layers: 3
+  hidden_units: 24
+  activation: "tanh"
+  learning_rate: 0.015
+  epochs: 140
+  train_split: 0.75
+
+pinn_loss_weights:
+  lambda_data: 1
+  lambda_pde: 0.6
+  lambda_bc: 0.8
+  lambda_ic: 0.8
+  collocation_points: 2000
+
+inverse_problem:
+  init_alpha: 0.0324
+  noise_sweep_K: [0, 5, 10, 20]
+  num_seeds: 3
