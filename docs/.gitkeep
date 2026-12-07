@@ -1,0 +1,1 @@
+Heat equation -> ∂T/∂t = α (∂²T/∂x² + ∂²T/∂y² + ∂²T/∂z²), where T is temperature and α is thermal diffusivity
