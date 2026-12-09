@@ -2,7 +2,9 @@
 
 | Member | Role | Owns | Branch |
 |---|---|---|---|
-| | A: Physics Core | PINN, physics loss, inverse problem | |
+| Aslina Anjum I | A: Physics Core (Team Lead) | PINN, physics loss, inverse problem | Aslina |
 | Hanish Musini | B: Data & Evaluation | Solver, sensor data, baseline, metrics, benchmarks | hanish |
-| | C: 3D Dashboard | React + Three.js, heatmap, time slider | |
-| | D: Geometry & Integration | Mesh, collocation points, GPU, JSON export | |
+| TBD | C: 3D Dashboard | React + Three.js, heatmap, time slider | TBD |
+| TBD | D: Geometry & Integration | Mesh, collocation points, GPU, JSON export | TBD |
+
+Roles C and D are unassigned. Update this table when members are confirmed, and before the Mid Review.
