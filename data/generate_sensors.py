@@ -19,11 +19,14 @@ SEED = 42
 STEPS_PER_READING = 10
 
 
-def generate(seed=SEED, noise_std=NOISE_STD):
-    """Return a DataFrame with columns x, t, temperature_clean, temperature."""
+def generate(seed=SEED, noise_std=NOISE_STD, alpha=ALPHA):
+    """Return a DataFrame with columns x, t, temperature_clean, temperature.
+
+    `alpha` is the thermal diffusivity used by the solver.
+    """
     x = np.linspace(0.0, 1.0, N_POINTS)
     dx = x[1] - x[0]
-    steps = int(np.ceil(T_END / (0.4 * dx**2 / ALPHA)))
+    steps = int(np.ceil(T_END / (0.4 * dx**2 / alpha)))
     dt = T_END / steps
 
     sensor_idx = [int(round(sx / dx)) for sx in SENSOR_X]
@@ -31,7 +34,7 @@ def generate(seed=SEED, noise_std=NOISE_STD):
 
     rows = [(x[i], 0.0, u[i]) for i in sensor_idx]
     for k in range(1, steps // STEPS_PER_READING + 1):
-        u = vectorized_solver(u, ALPHA, dx, dt, STEPS_PER_READING)  # continue from last state
+        u = vectorized_solver(u, alpha, dx, dt, STEPS_PER_READING)  # continue from last state
         t = k * STEPS_PER_READING * dt
         rows += [(x[i], t, u[i]) for i in sensor_idx]
 
