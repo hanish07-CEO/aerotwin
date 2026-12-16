@@ -8,8 +8,8 @@ checked against a finite-difference solver, with a 3D dashboard.
 |---|---|---|
 | A: Physics Core (PINN) | Aslina Anjum I|Aslina |
 | B: Data & Evaluation | Hanish Musini | hanish |
-| C: 3D Dashboard | TBD | TBD |
-| D: Geometry, Scaling & Integration | TBD | TBD |
+| C: 3D Dashboard | Atthuluri Gaganya | Gaganya |
+
 
 Team Lead: Aslina (only the Team Lead merges into `main`)
 
