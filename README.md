@@ -33,5 +33,8 @@ pip install -r requirements.txt
 python -m data.generate_sensors   # writes data/raw/sensors.csv
 python -m data.plot_sensors       # writes docs/sensor_readings.png
 
+## Benchmarks
+python -m evaluation.benchmark    # solver speed and error at several grid sizes (see docs/benchmarks.md)
+
 ## Workflow
 Work on your own branch, commit every day, open a PR to `main` for the Team Lead to merge.
