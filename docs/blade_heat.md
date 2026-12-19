@@ -38,3 +38,19 @@ Run `python -m solver.blade_heat` for numbers, `python -m solver.plot_blade_heat
   surface are slightly misplaced. A finer grid reduces this.
 - Fixed surface temperature only; no internal cooling channels or convective heat transfer yet.
 - This is the reference solution for the 2D PINN: same geometry, same boundary condition.
+
+## Grid convergence (`evaluation/blade_convergence.py`)
+
+Does the answer stop changing as the grid gets finer? Centre-line temperatures at 10%, 30% and
+60% of the chord (t = 0.5) are compared with a fine reference grid (nx = 401).
+Run `python -m evaluation.blade_convergence`.
+
+| nx | dx | max probe error | observed order |
+|---|---|---|---|
+| 51 | 0.0200 | 1.52e-01 | - |
+| 101 | 0.0100 | 5.12e-02 | 1.57 |
+| 201 | 0.0050 | 2.02e-02 | 1.35 |
+
+The order is between 1 and 2, not the full 2 seen on the square. The stencil is second order,
+but the staircase surface only places the boundary to within one cell, which is first order.
+So on the blade, halving dx cuts the error by about 2.5x, and nx = 201 is accurate to about 0.02.
