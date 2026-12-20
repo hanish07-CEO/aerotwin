@@ -25,9 +25,9 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Generated outputs (exclude heavy model/prediction artifacts from git)
-outputs/models/*.pth
-outputs/models/*.pt
-outputs/predictions/*_predictions.csv
-outputs/predictions/*_residuals.csv
-# outputs/figures/*.png
+# Include generated outputs and data for Role A submission
+!outputs/models/*.pth
+!outputs/models/*.pt
+!outputs/predictions/*.csv
+!data/raw/*
+!data/processed/*
