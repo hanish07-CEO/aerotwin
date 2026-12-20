@@ -1,0 +1,68 @@
+{
+  "project_root": "C:\\Users\\dell\\Downloads\\aerotwin-role-a\\AeroTwin",
+  "domain": {
+    "x_min": 0.0,
+    "x_max": 1.0,
+    "y_min": 0.0,
+    "y_max": 1.0,
+    "t_min": 0.0,
+    "t_max": 1.0
+  },
+  "physics": {
+    "alpha_true": 0.05,
+    "alpha_init": 0.12,
+    "heat_source_q": 0.0,
+    "ambient_temp": 300.0,
+    "hot_peak_temp": 950.0,
+    "temp_scale_min": 300.0,
+    "temp_scale_max": 950.0
+  },
+  "data": {
+    "nx": 51,
+    "ny": 51,
+    "nt": 201,
+    "num_sensors": 12,
+    "samples_per_sensor": 20,
+    "noise_level": 0.015,
+    "num_collocation": 4000,
+    "num_ic_points": 600,
+    "num_bc_points": 800,
+    "val_fraction": 0.2,
+    "external_sensors_csv": null,
+    "external_collocation_csv": null
+  },
+  "model": {
+    "input_dim": 3,
+    "output_dim": 1,
+    "hidden_layers": [
+      64,
+      64,
+      64,
+      64
+    ],
+    "activation": "tanh"
+  },
+  "loss_weights": {
+    "data": 1.0,
+    "physics": 1.0,
+    "initial": 1.0,
+    "boundary": 1.0
+  },
+  "training": {
+    "epochs_mlp": 1500,
+    "epochs_pinn": 3000,
+    "epochs_deepxde": 3000,
+    "epochs_inverse": 4000,
+    "learning_rate": 0.001,
+    "alpha_learning_rate": 0.005,
+    "use_scheduler": true,
+    "scheduler_step_size": 750,
+    "scheduler_gamma": 0.5,
+    "early_stopping_patience": 600,
+    "early_stopping_min_delta": 1e-07,
+    "use_lbfgs_refinement": false,
+    "lbfgs_max_iter": 300,
+    "log_interval": 100,
+    "seed": 42
+  }
+}
