@@ -1,0 +1,132 @@
+
+.sidebar {
+  width: 245px;
+  min-width: 245px;
+  height: 170vh;
+  background: #111827;
+  border-right: 1px solid #273449;
+  color: #d5deeb;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 16px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px;
+  margin-bottom: 45px;
+}
+
+.sidebar-logo h2 {
+  font-size: 21px;
+  color: #f8fafc;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.logo-icon {
+  color: #60a5fa;
+  font-size: 25px;
+}
+
+.sidebar-heading {
+  font-size: 10px;
+  font-weight: bold;
+  color: #718096;
+  letter-spacing: 1.5px;
+  padding-left: 12px;
+  margin-bottom: 14px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px;
+  border-radius: 8px;
+  color: #9caec2;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar-item:hover {
+  background: #1d2a3c;
+  color: white;
+}
+
+.sidebar-item.active {
+  background: #203550;
+  color: #78b5ff;
+  border: 1px solid #2d4b6b;
+}
+
+.sidebar-icon {
+  font-size: 17px;
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.project-card {
+  background: #1a2638;
+  border: 1px solid #2b3a50;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+.project-card p {
+  color: #8194ac;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.project-card h4 {
+  color: white;
+  font-size: 13px;
+  margin: 12px 0 5px;
+}
+
+.project-card > span {
+  color: #9aacc1;
+  font-size: 11px;
+}
+
+.project-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: #9aacc1;
+  margin-top: 15px;
+}
+
+.status-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #eab308;
+}
+
+.sidebar-footer {
+  border-top: 1px solid #273449;
+  padding: 17px 10px 0;
+  display: flex;
+  gap: 12px;
+  color: #9aacc1;
+  font-size: 13px;
+}
