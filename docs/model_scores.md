@@ -24,3 +24,20 @@ Temperatures are in kelvin.
 - All three models are worst at **t = 0**, the initial condition. The PINN is off by about 24 K at
   the very first points. A next step is to weight the initial-condition loss higher, or to check
   that the initial condition is sampled densely enough.
+
+## Error over time (`evaluation/plot_error_vs_time.py`)
+
+![Model error over time](model_error_vs_time.png)
+
+| model | RMSE at t = 0 | final RMSE | median RMSE |
+|---|---|---|---|
+| pinn | 12.63 | 3.31 | 3.17 |
+| inverse_pinn | 12.12 | 3.71 | 3.29 |
+| deepxde | 17.55 | 8.75 | 7.21 |
+| mlp | 94.44 | 42.84 | 56.27 |
+
+- Every model is worst at the start. The PINNs drop from about 12 K to about 2 K by t = 0.6,
+  then drift back up to about 3.5 K at the end. So the initial condition and the end of the time
+  window are where training needs more points or more weight.
+- The DeepXDE PINN follows the same shape but sits about 2x higher than our PINN.
+- The MLP has no physics loss and stays 10x to 20x worse throughout.
