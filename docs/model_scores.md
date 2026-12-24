@@ -41,3 +41,17 @@ Temperatures are in kelvin.
   window are where training needs more points or more weight.
 - The DeepXDE PINN follows the same shape but sits about 2x higher than our PINN.
 - The MLP has no physics loss and stays 10x to 20x worse throughout.
+
+## Where the PINN is wrong (`evaluation/error_map.py`)
+
+![PINN error map](error_map_pinn.png)
+
+Run: `python -m evaluation.error_map AeroTwin/outputs/predictions/pinn_predictions.csv`
+
+- **t = 0:** the worst error is -60.7 K at the left edge (x = 0, y = 0.48). The PINN is too cold
+  there, then too hot just inside it. That's where the hot boundary meets the cold initial
+  condition, a sudden jump that a smooth network can't follow. Inside the plate, the error is a
+  wavy +/-20 K pattern, which means the network hasn't fit the initial condition well.
+- **t = 1:** the error is small almost everywhere. The worst is -20.6 K at the corner (x = 1, y = 0).
+- Suggestions for Role A: more initial-condition points near x = 0, a higher weight on the
+  initial-condition loss, or a smoothed initial condition at the hot edge.
