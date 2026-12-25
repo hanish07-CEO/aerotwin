@@ -55,3 +55,16 @@ Run: `python -m evaluation.error_map AeroTwin/outputs/predictions/pinn_predictio
 - **t = 1:** the error is small almost everywhere. The worst is -20.6 K at the corner (x = 1, y = 0).
 - Suggestions for Role A: more initial-condition points near x = 0, a higher weight on the
   initial-condition loss, or a smoothed initial condition at the hot edge.
+
+## Does the PDE residual warn us about real error? (`evaluation/residual_vs_error.py`)
+
+![Residual vs error](residual_vs_error.png)
+
+Run: `python -m evaluation.residual_vs_error`
+
+- Over the 201 time steps, the PINN's PDE residual and its real error have a **correlation of 0.94**.
+  Both are largest at t = 0.
+- So the residual, which the PINN can compute without knowing the answer, is a good warning
+  light for the digital twin when no reference solution exists.
+- It isn't perfect. Between t = 0.4 and 0.8 the residual stays flat while the error keeps falling,
+  so treat the residual as a rough guide over time, not as an exact error bar.
