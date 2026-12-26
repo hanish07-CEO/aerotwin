@@ -68,3 +68,20 @@ Run: `python -m evaluation.residual_vs_error`
   light for the digital twin when no reference solution exists.
 - It isn't perfect. Between t = 0.4 and 0.8 the residual stays flat while the error keeps falling,
   so treat the residual as a rough guide over time, not as an exact error bar.
+
+## Independent check of Role A's reported metrics (`evaluation/verify_reported_metrics.py`)
+
+Run: `python -m evaluation.verify_reported_metrics`
+
+We recomputed MAE, RMSE, relative L2 and max error for all four models from the saved predictions,
+using our own `evaluation/metrics.py`, and compared them with `AeroTwin/outputs/metrics/evaluation_metrics.json`.
+
+**Result: 16 of 16 numbers match (within 0.1%).** The headline results in the mid review can be
+quoted with confidence:
+
+| model | RMSE (K) | relative L2 | max error (K) |
+|---|---|---|---|
+| Custom PINN | 4.79 | 1.08e-02 | 60.7 |
+| Inverse PINN | 4.66 | 1.06e-02 | 59.6 |
+| DeepXDE PINN | 8.32 | 1.88e-02 | 78.3 |
+| Standard MLP | 61.30 | 1.39e-01 | 283.6 |
