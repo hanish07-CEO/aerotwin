@@ -42,3 +42,26 @@ The remaining few percent on noisy data comes from the noise itself, not from th
 - 1D rod only, with fixed ends at 0 and the sine starting shape.
 - Alpha is a single constant. The blade will have more unknowns (for example, a
   conductivity that depends on position).
+
+## Is Role A's inverse PINN biased? (`evaluation/alpha_bias.py`)
+
+Run: `python -m evaluation.alpha_bias`. It uses `AeroTwin/outputs/metrics/alpha_estimation_results.csv`
+(3 seeds x 4 noise levels, true alpha = 0.05) and builds 95% confidence intervals with the t
+distribution, which suits only 3 runs per level.
+
+| noise | runs | mean alpha | 95% CI | bias vs 0.05 | bias real? |
+|---|---|---|---|---|---|
+| 0 | 3 | 0.04790 | [0.04603, 0.04977] | -4.2% | yes |
+| 0.01 | 3 | 0.04790 | [0.04649, 0.04932] | -4.2% | yes |
+| 0.03 | 3 | 0.04790 | [0.04684, 0.04896] | -4.2% | yes |
+| 0.05 | 3 | 0.04790 | [0.04617, 0.04963] | -4.2% | yes |
+
+All 12 runs: mean 0.04790, 95% CI [0.04756, 0.04824].
+
+- The PINN **underestimates alpha by about 4%**, and 0.05 lies outside every interval. That's a
+  systematic bias, not seed luck.
+- Sensor noise up to 5% makes **no measurable difference**: the four means agree to 5 decimal
+  places. So noise isn't the cause. The likely causes are the training itself: too few epochs for
+  alpha to finish moving from its start value of 0.12, or the PDE loss weight.
+- Suggestion for Role A: train longer or start alpha closer to the expected range, then check
+  whether the bias shrinks.
