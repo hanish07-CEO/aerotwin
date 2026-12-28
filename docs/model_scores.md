@@ -85,3 +85,23 @@ quoted with confidence:
 | Inverse PINN | 4.66 | 1.06e-02 | 59.6 |
 | DeepXDE PINN | 8.32 | 1.88e-02 | 78.3 |
 | Standard MLP | 61.30 | 1.39e-01 | 283.6 |
+
+## Training cost vs accuracy (`evaluation/cost_vs_accuracy.py`)
+
+![Cost vs accuracy](cost_vs_accuracy.png)
+
+Run: `python -m evaluation.cost_vs_accuracy`. It uses the training times in `evaluation_metrics.json`.
+
+| model | training time | RMSE |
+|---|---|---|
+| Standard MLP | 0.2 min | 61.30 K |
+| Inverse PINN | 21.3 min | 4.66 K |
+| Custom PINN | 22.2 min | 4.79 K |
+| DeepXDE PINN | 26.2 min | 8.32 K |
+
+- **Pareto front:** the MLP (fastest) and the Inverse PINN (most accurate). The Custom and DeepXDE
+  PINNs are each beaten on both speed and accuracy by the Inverse PINN.
+- Against the MLP, the PINNs remove about 2 to 2.7 K of error per extra minute of training.
+  That's a good trade for a digital twin, which is trained once and then queried many times.
+- DeepXDE is both the slowest and the least accurate of the PINNs, so our custom code is the better choice.
+- These are single-run training times from Role A's machine, so treat small gaps (21 vs 22 min) as ties.
