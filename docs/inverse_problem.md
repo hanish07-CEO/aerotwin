@@ -65,3 +65,21 @@ All 12 runs: mean 0.04790, 95% CI [0.04756, 0.04824].
   alpha to finish moving from its start value of 0.12, or the PDE loss weight.
 - Suggestion for Role A: train longer or start alpha closer to the expected range, then check
   whether the bias shrinks.
+
+## Was training stopped too early? (`evaluation/training_audit.py`)
+
+![Training audit](training_audit.png)
+
+Run: `python -m evaluation.training_audit`. It reads Role A's training histories.
+
+- **Both PINNs had converged.** Total loss fell only 4.1% (Custom PINN) and 2.3% (Inverse PINN)
+  over the last 10% of epochs.
+- **The initial-condition loss is the biggest term left** at the end (about 40% of the remaining
+  loss in both PINNs). This matches the error map: the models are worst at t = 0.
+- **Alpha had stopped moving.** It overshoots to 0.038 near epoch 400, then creeps back and
+  flattens at 0.0485 by epoch 2000. At its final rate it would need about 18,000 more epochs to
+  reach 0.05.
+- **This rules out "too few epochs"**, the earlier guess above. The likelier cause is the
+  poorly fit initial condition: the network can lower the leftover initial-condition error by
+  adjusting alpha, which pulls it away from the true value. Suggested fix for Role A: weight the
+  initial-condition loss more, or add more initial-condition points, then re-check alpha.
