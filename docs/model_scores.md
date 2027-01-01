@@ -105,3 +105,25 @@ Run: `python -m evaluation.cost_vs_accuracy`. It uses the training times in `eva
   That's a good trade for a digital twin, which is trained once and then queried many times.
 - DeepXDE is both the slowest and the least accurate of the PINNs, so our custom code is the better choice.
 - These are single-run training times from Role A's machine, so treat small gaps (21 vs 22 min) as ties.
+
+## Review of Role A's hyperparameter experiments (`evaluation/experiment_review.py`)
+
+Run: `python -m evaluation.experiment_review`. It reads `AeroTwin/outputs/metrics/experiment_comparison.csv`
+and compares each experiment with the base run (EXP_01, RMSE 5.78 K).
+
+| experiment | what changed vs base | RMSE change | time change | one change only? |
+|---|---|---|---|---|
+| EXP_02_HIGH_PHYS_WEIGHT | w: (1,1,1,1) -> (1,5,2,2) | +5% | +10% | yes |
+| EXP_03_LOW_LR_WIDE | layers 64 -> 96 wide; lr 0.001 -> 0.0005 | -2% | +39% | NO |
+| EXP_04_DENSE_COLLOCATION | col 4000 -> 8000; seed 42 -> 123; w (1,1,1,1) -> (1,2,1,1) | +21% | +56% | NO |
+| EXP_05_ADAM_PLUS_LBFGS | lbfgs False -> True; w (1,1,1,1) -> (1,2,2,2) | -39% | -60% | NO |
+
+- **Best run: Adam + L-BFGS** (EXP_05, 3.53 K), which is also the fastest. It's the clear winner and
+  should be the default.
+- **3 of 4 experiments change more than one setting**, so we can't say which change caused their
+  result. For example, EXP_04 changes collocation count, loss weights *and* the seed. Its 21% worse
+  result may be just the different seed.
+- EXP_02 (higher physics and initial/boundary weights) is a clean test, and it didn't help (+5%).
+- Suggested follow-ups for the final report, one change each: L-BFGS alone, 8000 collocation
+  points alone, seed 123 alone (to measure seed noise), and a higher initial-condition weight
+  alone (to test the alpha bias explanation in `inverse_problem.md`).
