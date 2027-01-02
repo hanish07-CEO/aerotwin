@@ -7,7 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from evaluation import alpha_bias, cost_vs_accuracy, residual_vs_error, verify_reported_metrics
+from evaluation import (alpha_bias, cost_vs_accuracy, experiment_review, residual_vs_error,
+                        training_audit, verify_reported_metrics)
 from evaluation.plot_error_vs_time import rmse_by_time
 from evaluation.score_predictions import load_predictions
 
@@ -30,7 +31,20 @@ def collect():
     mean, low, high = alpha_bias.confidence_interval(data["alpha_estimated"])
     alpha_true = float(data["alpha_true"][0])
 
+    inverse = training_audit.load_history(training_audit.HIST / "inverse_pinn_history.csv")
+    ic_term, ic_share = training_audit.dominant_term(inverse)
+    _, more_epochs = training_audit.alpha_trend(inverse)
+
+    experiments = experiment_review.load_experiments()
+    reviewed = experiment_review.review(experiments)
+    best = min(experiments, key=lambda e: e["rmse_K"])
+
     return {
+        "training": {"loss_tail": training_audit.tail_change(inverse["total_loss"]),
+                     "term": ic_term, "share": ic_share, "more_epochs": more_epochs},
+        "experiments": {"best": best["experiment_id"], "best_rmse": best["rmse_K"],
+                        "base_rmse": experiments[0]["rmse_K"],
+                        "unfair": sum(not r["fair"] for r in reviewed), "total": len(reviewed)},
         "metrics_ok": (n_ok, n_checked),
         "models": models,
         "pareto": cost_vs_accuracy.pareto_front(models),
@@ -45,6 +59,7 @@ def render(r):
     """Turn the dict from collect() into Markdown."""
     ok, total = r["metrics_ok"]
     a = r["alpha"]
+    tr, ex = r["training"], r["experiments"]
     lines = [
         "# Evaluation summary (Role B)",
         "",
@@ -70,6 +85,12 @@ def render(r):
         f"{r['residual_corr']:.2f} over time.",
         f"5. **Alpha is biased:** the inverse PINN gives {a['mean']:.4f} (95% CI {a['low']:.4f} to "
         f"{a['high']:.4f}) against the true {a['true']:g}, a {100 * a['rel_bias']:+.1f}% bias over {a['runs']} runs.",
+        f"6. **Training had finished:** the inverse PINN's loss changed {100 * tr['loss_tail']:+.1f}% in the last "
+        f"10% of epochs, and alpha would need about {tr['more_epochs']:,.0f} more epochs to reach the true value. "
+        f"The largest leftover loss is {tr['term'].replace('_loss', '')} ({100 * tr['share']:.0f}%), "
+        "the likely cause of the alpha bias.",
+        f"7. **Best tuning run:** {ex['best']} ({ex['best_rmse']:.2f} K against {ex['base_rmse']:.2f} K for the base), "
+        f"but {ex['unfair']} of {ex['total']} experiments change more than one setting at once.",
         "",
     ]
     return "\n".join(lines)
